@@ -1,0 +1,5 @@
+Model,Accuracy,Precision_Hoaks,Recall_Hoaks,F1_Hoaks,Precision_Bukan,Recall_Bukan,F1_Bukan,F1_macro,CV_F1_macro_mean,CV_F1_macro_std,Waktu_train_detik
+Baseline: kelas mayoritas,0.5,0.0,0.0,0.0,0.5,1.0,0.6667,0.3333,,,
+Baseline: LR + TF-IDF default,0.9526,0.9427,0.9637,0.9531,0.9629,0.9415,0.952,0.9526,,,
+Logistic Regression (tuned),0.9557,0.9503,0.9617,0.956,0.9613,0.9496,0.9554,0.9557,0.9604,0.004,0.0819
+"SVM (LinearSVC, tuned)",0.9582,0.9495,0.968,0.9586,0.9674,0.9485,0.9578,0.9582,0.9629,0.0044,0.0937

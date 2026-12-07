@@ -1,0 +1,601 @@
+{
+  "model": "SVM (LinearSVC, tuned)",
+  "n_total": 25616,
+  "n_train": 20492,
+  "n_test": 5124,
+  "n_features": 50000,
+  "class_counts": {
+    "Bukan hoaks": 12808,
+    "Hoaks": 12808
+  },
+  "pembersihan": {
+    "baris_awal": 27714,
+    "dibuang_pendek": 128,
+    "duplikat_persis": 213
+  },
+  "penyeimbangan": {
+    "sebelum": {
+      "Hoaks": 14565,
+      "Bukan hoaks": 12808
+    },
+    "sesudah": {
+      "Bukan hoaks": 12808,
+      "Hoaks": 12808
+    },
+    "metode": "undersampling acak kelas mayoritas (random_state=42)",
+    "komposisi_sumber_sesudah": {
+      "antaranews|Bukan hoaks": 4066,
+      "detik|Bukan hoaks": 3576,
+      "idhoax|Bukan hoaks": 686,
+      "idhoax|Hoaks": 2438,
+      "kompas|Bukan hoaks": 4480,
+      "turnbackhoax|Hoaks": 10370
+    }
+  },
+  "uji_mcnemar": {
+    "svm_benar_lr_salah": 25,
+    "svm_salah_lr_benar": 12,
+    "p_value": 0.047,
+    "selisih_akurasi_svm_minus_lr": 0.0025,
+    "ci95_selisih": [
+      0.0004,
+      0.0049
+    ],
+    "signifikan_0_05": true
+  },
+  "evaluasi_tweet": {
+    "bagian_uji_utama": {
+      "n_uji": 642,
+      "n_hoaks": 489,
+      "akurasi_mayoritas": 0.7617,
+      "SVM": {
+        "Accuracy": 0.7741,
+        "Precision_Hoaks": 0.8018,
+        "Recall_Hoaks": 0.9346,
+        "F1_Hoaks": 0.8631,
+        "Precision_Bukan": 0.5556,
+        "Recall_Bukan": 0.2614,
+        "F1_Bukan": 0.3556,
+        "F1_macro": 0.6093
+      },
+      "LR": {
+        "Accuracy": 0.7617,
+        "Precision_Hoaks": 0.8043,
+        "Recall_Hoaks": 0.908,
+        "F1_Hoaks": 0.853,
+        "Precision_Bukan": 0.5,
+        "Recall_Bukan": 0.2941,
+        "F1_Bukan": 0.3704,
+        "F1_macro": 0.6117
+      }
+    },
+    "hanya_tweet": {
+      "n_latih": 2482,
+      "n_uji": 642,
+      "n_hoaks_uji": 489,
+      "akurasi_mayoritas": 0.7617,
+      "SVM": {
+        "Accuracy": 0.7321,
+        "Precision_Hoaks": 0.8337,
+        "Recall_Hoaks": 0.8098,
+        "F1_Hoaks": 0.8216,
+        "Precision_Bukan": 0.4431,
+        "Recall_Bukan": 0.4837,
+        "F1_Bukan": 0.4625,
+        "F1_macro": 0.642
+      },
+      "LR": {
+        "Accuracy": 0.7336,
+        "Precision_Hoaks": 0.834,
+        "Recall_Hoaks": 0.8119,
+        "F1_Hoaks": 0.8228,
+        "Precision_Bukan": 0.4458,
+        "Recall_Bukan": 0.4837,
+        "F1_Bukan": 0.4639,
+        "F1_macro": 0.6434
+      }
+    },
+    "idhoax_disembunyikan": {
+      "n_latih": 22492,
+      "n_uji": 3124,
+      "n_hoaks_uji": 2438,
+      "akurasi_mayoritas": 0.7804,
+      "SVM": {
+        "Accuracy": 0.7782,
+        "Precision_Hoaks": 0.7965,
+        "Recall_Hoaks": 0.9614,
+        "F1_Hoaks": 0.8712,
+        "Precision_Bukan": 0.4807,
+        "Recall_Bukan": 0.1268,
+        "F1_Bukan": 0.2007,
+        "F1_macro": 0.536
+      },
+      "LR": {
+        "Accuracy": 0.7782,
+        "Precision_Hoaks": 0.802,
+        "Recall_Hoaks": 0.9504,
+        "F1_Hoaks": 0.8699,
+        "Precision_Bukan": 0.4851,
+        "Recall_Bukan": 0.1662,
+        "F1_Bukan": 0.2476,
+        "F1_macro": 0.5587
+      }
+    }
+  },
+  "near_duplicate": {
+    "ambang_kosinus": 0.8,
+    "pasangan_nyaris_sama": 1748,
+    "artikel_dalam_grup_kembar": 2428,
+    "jumlah_grup": 24229,
+    "grup_lintas_label": 23
+  },
+  "kebocoran_split": {
+    "split_acak_artikel_uji_punya_kembaran": 426,
+    "n_uji_split_acak": 5124,
+    "akurasi_svm_split_acak": 0.9645,
+    "akurasi_svm_split_grup": 0.9582
+  },
+  "test_metrics": {
+    "Accuracy": 0.9582,
+    "Precision_Hoaks": 0.9495,
+    "Recall_Hoaks": 0.968,
+    "F1_Hoaks": 0.9586,
+    "Precision_Bukan": 0.9674,
+    "Recall_Bukan": 0.9485,
+    "F1_Bukan": 0.9578,
+    "F1_macro": 0.9582,
+    "CV_F1_macro_mean": 0.9629,
+    "CV_F1_macro_std": 0.0044,
+    "Waktu_train_detik": 0.0937
+  },
+  "confusion_matrix": {
+    "TN": 2430,
+    "FP": 132,
+    "FN": 82,
+    "TP": 2480
+  },
+  "all_models": {
+    "Baseline: kelas mayoritas": {
+      "Accuracy": 0.5,
+      "Precision_Hoaks": 0.0,
+      "Recall_Hoaks": 0.0,
+      "F1_Hoaks": 0.0,
+      "Precision_Bukan": 0.5,
+      "Recall_Bukan": 1.0,
+      "F1_Bukan": 0.6667,
+      "F1_macro": 0.3333
+    },
+    "Baseline: LR + TF-IDF default": {
+      "Accuracy": 0.9526,
+      "Precision_Hoaks": 0.9427,
+      "Recall_Hoaks": 0.9637,
+      "F1_Hoaks": 0.9531,
+      "Precision_Bukan": 0.9629,
+      "Recall_Bukan": 0.9415,
+      "F1_Bukan": 0.952,
+      "F1_macro": 0.9526
+    },
+    "Logistic Regression (tuned)": {
+      "Accuracy": 0.9557,
+      "Precision_Hoaks": 0.9503,
+      "Recall_Hoaks": 0.9617,
+      "F1_Hoaks": 0.956,
+      "Precision_Bukan": 0.9613,
+      "Recall_Bukan": 0.9496,
+      "F1_Bukan": 0.9554,
+      "F1_macro": 0.9557,
+      "CV_F1_macro_mean": 0.9604,
+      "CV_F1_macro_std": 0.004,
+      "Waktu_train_detik": 0.0819
+    },
+    "SVM (LinearSVC, tuned)": {
+      "Accuracy": 0.9582,
+      "Precision_Hoaks": 0.9495,
+      "Recall_Hoaks": 0.968,
+      "F1_Hoaks": 0.9586,
+      "Precision_Bukan": 0.9674,
+      "Recall_Bukan": 0.9485,
+      "F1_Bukan": 0.9578,
+      "F1_macro": 0.9582,
+      "CV_F1_macro_mean": 0.9629,
+      "CV_F1_macro_std": 0.0044,
+      "Waktu_train_detik": 0.0937
+    }
+  },
+  "all_confusion": {
+    "Baseline: kelas mayoritas": {
+      "TN": 2562,
+      "FP": 0,
+      "FN": 2562,
+      "TP": 0
+    },
+    "Baseline: LR + TF-IDF default": {
+      "TN": 2412,
+      "FP": 150,
+      "FN": 93,
+      "TP": 2469
+    },
+    "Logistic Regression (tuned)": {
+      "TN": 2433,
+      "FP": 129,
+      "FN": 98,
+      "TP": 2464
+    },
+    "SVM (LinearSVC, tuned)": {
+      "TN": 2430,
+      "FP": 132,
+      "FN": 82,
+      "TP": 2480
+    }
+  },
+  "tuning": {
+    "best_params": {
+      "C": 0.5
+    },
+    "cv_f1_macro": 0.9643,
+    "grid": {
+      "{'C': 0.1}": 0.9616,
+      "{'C': 0.5}": 0.9643,
+      "{'C': 1}": 0.9632,
+      "{'C': 2}": 0.9616
+    }
+  },
+  "tuning_lr": {
+    "best_params": {
+      "C": 5
+    },
+    "cv_f1_macro": 0.9616,
+    "grid": {
+      "{'C': 1}": 0.9587,
+      "{'C': 5}": 0.9616,
+      "{'C': 10}": 0.961,
+      "{'C': 20}": 0.9611,
+      "{'C': 50}": 0.9599
+    }
+  },
+  "leave_one_source_out_recall_bukan_hoaks": {
+    "antaranews": 0.953,
+    "detik": 0.8496,
+    "kompas": 0.9777
+  },
+  "loso_semua_model": {
+    "SVM (LinearSVC, tuned)": {
+      "antaranews": 0.953,
+      "detik": 0.8496,
+      "kompas": 0.9777
+    },
+    "Logistic Regression (tuned)": {
+      "antaranews": 0.9579,
+      "detik": 0.861,
+      "kompas": 0.9779
+    }
+  },
+  "top_features": {
+    "hoaks": [
+      "facebook",
+      "narasi",
+      "video",
+      "klaim",
+      "jokowi",
+      "akun",
+      "akun facebook",
+      "diklaim",
+      "tautan",
+      "pendaftaran",
+      "prabowo",
+      "semua",
+      "pilkada",
+      "anies",
+      "artikel"
+    ],
+    "bukan_hoaks": [
+      "jakarta",
+      "kata",
+      "mengatakan",
+      "ujar",
+      "dikutip",
+      "menjelaskan",
+      "lebaran",
+      "merupakan",
+      "sempat",
+      "sekitar",
+      "pengguna",
+      "manfaat",
+      "dilakukan",
+      "tak",
+      "pelaku"
+    ]
+  },
+  "top_features_all": {
+    "svm": {
+      "hoaks": [
+        "facebook",
+        "narasi",
+        "video",
+        "klaim",
+        "jokowi",
+        "akun",
+        "akun facebook",
+        "diklaim",
+        "tautan",
+        "pendaftaran",
+        "prabowo",
+        "semua",
+        "pilkada",
+        "anies",
+        "artikel"
+      ],
+      "bukan_hoaks": [
+        "jakarta",
+        "kata",
+        "mengatakan",
+        "ujar",
+        "dikutip",
+        "menjelaskan",
+        "lebaran",
+        "merupakan",
+        "sempat",
+        "sekitar",
+        "pengguna",
+        "manfaat",
+        "dilakukan",
+        "tak",
+        "pelaku"
+      ]
+    },
+    "lr": {
+      "hoaks": [
+        "facebook",
+        "video",
+        "narasi",
+        "akun",
+        "akun facebook",
+        "jokowi",
+        "klaim",
+        "pendaftaran",
+        "prabowo",
+        "semua",
+        "diklaim",
+        "tautan",
+        "israel",
+        "anies",
+        "pilkada"
+      ],
+      "bukan_hoaks": [
+        "jakarta",
+        "kata",
+        "mengatakan",
+        "ujar",
+        "menjelaskan",
+        "dikutip",
+        "lebaran",
+        "merupakan",
+        "sekitar",
+        "sempat",
+        "kondisi",
+        "pengguna",
+        "harga",
+        "kawasan",
+        "dilakukan"
+      ]
+    },
+    "irisan_hoaks": [
+      "akun",
+      "akun facebook",
+      "anies",
+      "diklaim",
+      "facebook",
+      "jokowi",
+      "klaim",
+      "narasi",
+      "pendaftaran",
+      "pilkada",
+      "prabowo",
+      "semua",
+      "tautan",
+      "video"
+    ],
+    "irisan_bukan_hoaks": [
+      "dikutip",
+      "dilakukan",
+      "jakarta",
+      "kata",
+      "lebaran",
+      "mengatakan",
+      "menjelaskan",
+      "merupakan",
+      "pengguna",
+      "sekitar",
+      "sempat",
+      "ujar"
+    ],
+    "jalan_pintas_di_top100": {
+      "svm": [],
+      "lr": []
+    }
+  },
+  "gaya_penulisan": [
+    {
+      "kelas": "Bukan hoaks",
+      "kata": 110.65,
+      "seru_per_1000_huruf": 0.09,
+      "tanya_per_1000_huruf": 0.25,
+      "huruf_kapital_%": 6.07,
+      "angka_%": 1.32,
+      "tautan_per_artikel": 0.02
+    },
+    {
+      "kelas": "Hoaks",
+      "kata": 61.83,
+      "seru_per_1000_huruf": 1.5,
+      "tanya_per_1000_huruf": 1.11,
+      "huruf_kapital_%": 14.0,
+      "angka_%": 1.75,
+      "tautan_per_artikel": 0.09
+    }
+  ],
+  "subdomain": {
+    "jumlah_artikel": {
+      "kesehatan": {
+        "Bukan hoaks": 2742,
+        "Hoaks": 1789
+      },
+      "politik": {
+        "Hoaks": 3548,
+        "Bukan hoaks": 3135
+      },
+      "lain": {
+        "Hoaks": 7471,
+        "Bukan hoaks": 6931
+      }
+    },
+    "uji_per_subdomain": {
+      "kesehatan": {
+        "n_uji": 903,
+        "SVM": {
+          "Accuracy": 0.9147,
+          "Precision_Hoaks": 0.8656,
+          "Recall_Hoaks": 0.9226,
+          "F1_Hoaks": 0.8932,
+          "Precision_Bukan": 0.9492,
+          "Recall_Bukan": 0.9097,
+          "F1_Bukan": 0.929,
+          "F1_macro": 0.9111
+        },
+        "LR": {
+          "Accuracy": 0.9103,
+          "Precision_Hoaks": 0.8681,
+          "Recall_Hoaks": 0.9054,
+          "F1_Hoaks": 0.8864,
+          "Precision_Bukan": 0.9388,
+          "Recall_Bukan": 0.9134,
+          "F1_Bukan": 0.9259,
+          "F1_macro": 0.9061
+        }
+      },
+      "politik": {
+        "n_uji": 1322,
+        "SVM": {
+          "Accuracy": 0.9871,
+          "Precision_Hoaks": 0.9888,
+          "Recall_Hoaks": 0.9875,
+          "F1_Hoaks": 0.9882,
+          "Precision_Bukan": 0.9851,
+          "Recall_Bukan": 0.9868,
+          "F1_Bukan": 0.9859,
+          "F1_macro": 0.987
+        },
+        "LR": {
+          "Accuracy": 0.9856,
+          "Precision_Hoaks": 0.9861,
+          "Recall_Hoaks": 0.9875,
+          "F1_Hoaks": 0.9868,
+          "Precision_Bukan": 0.9851,
+          "Recall_Bukan": 0.9834,
+          "F1_Bukan": 0.9843,
+          "F1_macro": 0.9855
+        }
+      }
+    },
+    "lintas_domain": {
+      "latih_kesehatan_uji_politik": {
+        "n_latih": 3628,
+        "n_uji": 1322,
+        "SVM": {
+          "Accuracy": 0.9554,
+          "Precision_Hoaks": 0.9824,
+          "Recall_Hoaks": 0.9345,
+          "F1_Hoaks": 0.9579,
+          "Precision_Bukan": 0.9264,
+          "Recall_Bukan": 0.9801,
+          "F1_Bukan": 0.9525,
+          "F1_macro": 0.9552
+        },
+        "LR": {
+          "Accuracy": 0.9546,
+          "Precision_Hoaks": 0.9853,
+          "Recall_Hoaks": 0.9304,
+          "F1_Hoaks": 0.957,
+          "Precision_Bukan": 0.9224,
+          "Recall_Bukan": 0.9834,
+          "F1_Bukan": 0.9519,
+          "F1_macro": 0.9545
+        }
+      },
+      "latih_politik_uji_kesehatan": {
+        "n_latih": 5361,
+        "n_uji": 903,
+        "SVM": {
+          "Accuracy": 0.8715,
+          "Precision_Hoaks": 0.7678,
+          "Recall_Hoaks": 0.957,
+          "F1_Hoaks": 0.852,
+          "Precision_Bukan": 0.9679,
+          "Recall_Bukan": 0.8177,
+          "F1_Bukan": 0.8865,
+          "F1_macro": 0.8693
+        },
+        "LR": {
+          "Accuracy": 0.8704,
+          "Precision_Hoaks": 0.7698,
+          "Recall_Hoaks": 0.9484,
+          "F1_Hoaks": 0.8498,
+          "Precision_Bukan": 0.9619,
+          "Recall_Bukan": 0.8213,
+          "F1_Bukan": 0.8861,
+          "F1_macro": 0.8679
+        }
+      }
+    }
+  },
+  "eksperimen_3000": {
+    "n_hoaks_latih": 3000,
+    "n_bukan_latih": 3000,
+    "n_uji": 5124,
+    "catatan": "sampel acak dari data latih; uji pada data uji yang sama dengan hasil utama",
+    "SVM": {
+      "Accuracy": 0.9498,
+      "Precision_Hoaks": 0.9438,
+      "Recall_Hoaks": 0.9567,
+      "F1_Hoaks": 0.9502,
+      "Precision_Bukan": 0.9561,
+      "Recall_Bukan": 0.943,
+      "F1_Bukan": 0.9495,
+      "F1_macro": 0.9498
+    },
+    "LR": {
+      "Accuracy": 0.9485,
+      "Precision_Hoaks": 0.944,
+      "Recall_Hoaks": 0.9536,
+      "F1_Hoaks": 0.9487,
+      "Precision_Bukan": 0.9531,
+      "Recall_Bukan": 0.9434,
+      "F1_Bukan": 0.9482,
+      "F1_macro": 0.9485
+    }
+  },
+  "shap_check": {
+    "shap_version": "0.54.1",
+    "jumlah_artikel": 40,
+    "svm": {
+      "max_abs_selisih": 0.0,
+      "sama": true
+    },
+    "lr": {
+      "max_abs_selisih": 0.0,
+      "sama": true
+    }
+  },
+  "env": {
+    "python": "3.13.18",
+    "sklearn": "1.9.1",
+    "numpy": "2.5.3",
+    "pandas": "3.0.5",
+    "os": "Linux-6.18.44-fc-v819-x86_64-with-glibc2.39"
+  },
+  "validasi_subdomain": {
+    "n": 102,
+    "kecocokan": 0.7255,
+    "cohen_kappa": 0.5882
+  }
+}

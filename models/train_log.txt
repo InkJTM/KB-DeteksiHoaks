@@ -1,0 +1,179 @@
+Baris awal 23957 -> buang <5 kata: 4, duplikat persis: 37 -> 23916
+src           label
+antaranews    0         4066
+detik         0         3576
+kompas        0         4480
+turnbackhoax  1        11794
+dtype: int64
+Near-duplicate: {'ambang_kosinus': 0.8, 'pasangan_nyaris_sama': 1843, 'artikel_dalam_grup_kembar': 2552, 'jumlah_grup': 22455, 'grup_lintas_label': 3}
+             count  mean   std  min  max
+Bukan hoaks  12122  85.6  17.2   12  117
+Hoaks        11794  50.7  35.3    5  504
+Split acak biasa: 451 dari 4784 artikel uji punya kembaran di data latih
+Train (19133, 50000) Test (4783, 50000)
+SVM {'C': 2} 0.9881
+LogReg {'C': 50} 0.987
+============================================================ Baseline: kelas mayoritas
+              precision    recall  f1-score   support
+
+ Bukan hoaks      0.507     1.000     0.673      2424
+       Hoaks      0.000     0.000     0.000      2359
+
+    accuracy                          0.507      4783
+   macro avg      0.253     0.500     0.336      4783
+weighted avg      0.257     0.507     0.341      4783
+
+============================================================ Baseline: LR + TF-IDF default
+              precision    recall  f1-score   support
+
+ Bukan hoaks      0.973     0.976     0.974      2424
+       Hoaks      0.975     0.972     0.974      2359
+
+    accuracy                          0.974      4783
+   macro avg      0.974     0.974     0.974      4783
+weighted avg      0.974     0.974     0.974      4783
+
+============================================================ Logistic Regression (tuned)
+              precision    recall  f1-score   support
+
+ Bukan hoaks      0.984     0.987     0.986      2424
+       Hoaks      0.987     0.983     0.985      2359
+
+    accuracy                          0.985      4783
+   macro avg      0.985     0.985     0.985      4783
+weighted avg      0.985     0.985     0.985      4783
+
+============================================================ SVM (LinearSVC, tuned)
+              precision    recall  f1-score   support
+
+ Bukan hoaks      0.986     0.990     0.988      2424
+       Hoaks      0.989     0.986     0.988      2359
+
+    accuracy                          0.988      4783
+   macro avg      0.988     0.988     0.988      4783
+weighted avg      0.988     0.988     0.988      4783
+
+Kebocoran: {'split_acak_artikel_uji_punya_kembaran': 451, 'n_uji_split_acak': 4784, 'akurasi_svm_split_acak': 0.9908, 'akurasi_svm_split_grup': 0.9879}
+Fitur teratas: {'svm': {'hoaks': ['beredar', 'narasi', 'facebook', 'video', 'jokowi', 'klaim', 'benar', 'sebut', 'prabowo', 'akun', 'diklaim', 'tautan', 'akun facebook', 'pendaftaran', 'cina'], 'bukan_hoaks': ['jakarta', 'kata', 'ujar', 'mengatakan', 'dikutip', 'ujarnya', 'kondisi', 'sempat', 'menjelaskan', 'pengguna', 'kawasan', 'lebaran', 'ungkap', 'mengaku', 'dirinya']}, 'lr': {'hoaks': ['facebook', 'video', 'beredar', 'narasi', 'jokowi', 'akun facebook', 'akun', 'klaim', 'prabowo', 'benar', 'pendaftaran', 'diklaim', 'sebut', 'tautan', 'semua'], 'bukan_hoaks': ['jakarta', 'kata', 'mengatakan', 'ujar', 'dikutip', 'kondisi', 'menjelaskan', 'pengguna', 'kawasan', 'ujarnya', 'sempat', 'sekitar', 'lebaran', 'harga', 'mengaku']}, 'irisan_hoaks': ['akun', 'akun facebook', 'benar', 'beredar', 'diklaim', 'facebook', 'jokowi', 'klaim', 'narasi', 'pendaftaran', 'prabowo', 'sebut', 'tautan', 'video'], 'irisan_bukan_hoaks': ['dikutip', 'jakarta', 'kata', 'kawasan', 'kondisi', 'lebaran', 'mengaku', 'mengatakan', 'menjelaskan', 'pengguna', 'sempat', 'ujar', 'ujarnya'], 'jalan_pintas_di_top100': {'svm': [], 'lr': []}}
+               kata  seru_per_1000_huruf  ...  angka_%  tautan_per_artikel
+Bukan hoaks  116.13                 0.07  ...     1.32                0.00
+Hoaks         69.41                 1.62  ...     1.74                0.03
+
+[2 rows x 6 columns]
+Recall 'bukan hoaks' pada sumber tersembunyi: {'SVM (LinearSVC, tuned)': {'antaranews': 0.9506, 'detik': 0.8084, 'kompas': 0.9725}, 'Logistic Regression (tuned)': {'antaranews': 0.9523, 'detik': 0.8132, 'kompas': 0.9688}}
+{
+ "jumlah_artikel": {
+  "kesehatan": {
+   "Bukan hoaks": 2437,
+   "Hoaks": 1140
+  },
+  "politik": {
+   "Hoaks": 3934,
+   "Bukan hoaks": 3114
+  },
+  "lain": {
+   "Hoaks": 6720,
+   "Bukan hoaks": 6571
+  }
+ },
+ "uji_per_subdomain": {
+  "kesehatan": {
+   "n_uji": 679,
+   "SVM": {
+    "Accuracy": 0.9823,
+    "Precision_Hoaks": 0.9848,
+    "Recall_Hoaks": 0.9557,
+    "F1_Hoaks": 0.97,
+    "Precision_Bukan": 0.9813,
+    "Recall_Bukan": 0.9937,
+    "F1_Bukan": 0.9875,
+    "F1_macro": 0.9787
+   },
+   "LR": {
+    "Accuracy": 0.9794,
+    "Precision_Hoaks": 0.9846,
+    "Recall_Hoaks": 0.9458,
+    "F1_Hoaks": 0.9648,
+    "Precision_Bukan": 0.9773,
+    "Recall_Bukan": 0.9937,
+    "F1_Bukan": 0.9854,
+    "F1_macro": 0.9751
+   }
+  },
+  "politik": {
+   "n_uji": 1484,
+   "SVM": {
+    "Accuracy": 0.9906,
+    "Precision_Hoaks": 0.9927,
+    "Recall_Hoaks": 0.9903,
+    "F1_Hoaks": 0.9915,
+    "Precision_Bukan": 0.9879,
+    "Recall_Bukan": 0.9909,
+    "F1_Bukan": 0.9894,
+    "F1_macro": 0.9905
+   },
+   "LR": {
+    "Accuracy": 0.9872,
+    "Precision_Hoaks": 0.9891,
+    "Recall_Hoaks": 0.9879,
+    "F1_Hoaks": 0.9885,
+    "Precision_Bukan": 0.9849,
+    "Recall_Bukan": 0.9864,
+    "F1_Bukan": 0.9856,
+    "F1_macro": 0.987
+   }
+  }
+ },
+ "lintas_domain": {
+  "latih_kesehatan_uji_politik": {
+   "n_latih": 2898,
+   "n_uji": 1484,
+   "SVM": {
+    "Accuracy": 0.9245,
+    "Precision_Hoaks": 0.9877,
+    "Recall_Hoaks": 0.875,
+    "F1_Hoaks": 0.9279,
+    "Precision_Bukan": 0.8634,
+    "Recall_Bukan": 0.9864,
+    "F1_Bukan": 0.9208,
+    "F1_macro": 0.9244
+   },
+   "LR": {
+    "Accuracy": 0.9313,
+    "Precision_Hoaks": 0.9878,
+    "Recall_Hoaks": 0.8871,
+    "F1_Hoaks": 0.9348,
+    "Precision_Bukan": 0.875,
+    "Recall_Bukan": 0.9864,
+    "F1_Bukan": 0.9274,
+    "F1_macro": 0.9311
+   }
+  },
+  "latih_politik_uji_kesehatan": {
+   "n_latih": 5564,
+   "n_uji": 679,
+   "SVM": {
+    "Accuracy": 0.9411,
+    "Precision_Hoaks": 0.8688,
+    "Recall_Hoaks": 0.9458,
+    "F1_Hoaks": 0.9057,
+    "Precision_Bukan": 0.976,
+    "Recall_Bukan": 0.9391,
+    "F1_Bukan": 0.9572,
+    "F1_macro": 0.9314
+   },
+   "LR": {
+    "Accuracy": 0.9381,
+    "Precision_Hoaks": 0.8676,
+    "Recall_Hoaks": 0.936,
+    "F1_Hoaks": 0.9005,
+    "Precision_Bukan": 0.9717,
+    "Recall_Bukan": 0.9391,
+    "F1_Bukan": 0.9551,
+    "F1_macro": 0.9278
+   }
+  }
+ }
+}
+Cek SHAP: {'catatan': 'shap tidak dijalankan: ModuleNotFoundError'}
+Tersimpan di models/
